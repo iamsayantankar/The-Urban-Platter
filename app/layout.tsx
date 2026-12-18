@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import { restaurant } from "@/config/restaurant";
+import Analytics from "@/components/Analytics";
 import "./globals.css";
 
 // Self-hosted at build time (no runtime third-party requests) for fast loads.
@@ -55,7 +56,10 @@ export default function RootLayout({
         <meta name="theme-color" content={restaurant.colors.primary} />
         <style dangerouslySetInnerHTML={{ __html: brandColorVars }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Analytics />
+      </body>
     </html>
   );
 }

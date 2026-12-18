@@ -32,5 +32,14 @@
   # --- Welcome popup ("true" to show, anything else disables it) ---
   NEXT_PUBLIC_POPUP_ENABLED = "true"
 
+  # --- Tracking / Google tag ---
+  # Per-host rules live in config/tracking.ts (public IDs, resolved server-side
+  # from the request URL). Nothing to set here.
+
+  # --- Admin login ---
+  # DO NOT put ADMIN_USERNAME / ADMIN_PASSWORD / ADMIN_SESSION_SECRET here —
+  # they are secret. Set them in the Netlify UI:
+  #   Site settings -> Environment variables
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"

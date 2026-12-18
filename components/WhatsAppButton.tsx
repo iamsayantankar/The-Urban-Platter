@@ -1,5 +1,8 @@
+"use client";
+
 import { restaurant } from "@/config/restaurant";
 import { getWhatsAppUrl, isWhatsAppEnabled } from "@/lib/whatsapp";
+import { conversionSendToFor } from "@/lib/tracking";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 interface WhatsAppButtonProps {
@@ -17,7 +20,8 @@ const base =
 
 /**
  * Primary call-to-action: opens a WhatsApp chat with the restaurant using the
- * number and message from the central environment config.
+ * number and message from the central environment config. Tapping it also fires
+ * the Google Ads conversion event (when tracking is configured).
  *
  * If the WhatsApp number is missing or invalid, the CTA is rendered as a
  * safely-disabled button instead of a broken link.
@@ -35,6 +39,14 @@ export default function WhatsAppButton({
     variant === "solid"
       ? "bg-brand-primary text-white hover:bg-brand-primary/90"
       : "bg-white text-brand-primary ring-1 ring-brand-primary/15 hover:bg-brand-background";
+
+  function trackConversion() {
+    if (typeof window === "undefined") return;
+    const sendTo = conversionSendToFor(window.location.hostname);
+    if (sendTo && typeof window.gtag === "function") {
+      window.gtag("event", "conversion", { send_to: sendTo });
+    }
+  }
 
   if (!href || !isWhatsAppEnabled) {
     return (
@@ -57,6 +69,7 @@ export default function WhatsAppButton({
       target="_blank"
       rel="noopener noreferrer"
       aria-label={text}
+      onClick={trackConversion}
       className={`${base} ${styles} ${className}`}
     >
       <WhatsAppIcon className="h-5 w-5" />
