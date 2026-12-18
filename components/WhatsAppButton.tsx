@@ -1,6 +1,6 @@
-import { MessageCircle } from "lucide-react";
 import { restaurant } from "@/config/restaurant";
 import { getWhatsAppUrl, isWhatsAppEnabled } from "@/lib/whatsapp";
+import WhatsAppIcon from "./WhatsAppIcon";
 
 interface WhatsAppButtonProps {
   /** Override the default label from config. */
@@ -45,7 +45,7 @@ export default function WhatsAppButton({
         title="WhatsApp contact is not configured yet."
         className={`${base} cursor-not-allowed bg-brand-primary text-white opacity-60 ${className}`}
       >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        <WhatsAppIcon className="h-5 w-5" />
         <span>{text}</span>
       </button>
     );
@@ -59,7 +59,7 @@ export default function WhatsAppButton({
       aria-label={text}
       className={`${base} ${styles} ${className}`}
     >
-      <MessageCircle className="h-5 w-5" aria-hidden="true" />
+      <WhatsAppIcon className="h-5 w-5" />
       <span>{text}</span>
     </a>
   );
