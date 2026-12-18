@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Brand color variables are injected at runtime from config/site.ts in
+ * app/layout.tsx. The values below are safe fallbacks only.
+ */
+:root {
+  --brand-primary: #1f3d2f;
+  --brand-accent: #c9a24b;
+  --brand-background: #faf7f2;
+  --brand-surface: #ffffff;
+  --brand-text: #232320;
+  --brand-muted: #6b6b63;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--brand-background);
+  color: var(--brand-text);
+  font-family: var(--font-sans, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* Guard against accidental horizontal scrolling. */
+  overflow-x: hidden;
+}
+
+/* Typography for the legal (privacy / terms) placeholder pages. */
+@layer components {
+  .legal-content h2 {
+    @apply font-serif text-xl font-semibold text-brand-text;
+  }
+  .legal-content p {
+    @apply text-brand-muted;
+  }
+  .legal-content ul {
+    @apply list-disc space-y-1 pl-5 text-brand-muted;
+  }
+  .legal-content a {
+    @apply text-brand-primary underline;
+  }
+}
+
+/* Respect users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

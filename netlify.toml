@@ -1,0 +1,36 @@
+# =============================================================================
+#  Netlify configuration
+# =============================================================================
+#  Netlify auto-detects Next.js and runs it with @netlify/plugin-nextjs.
+#
+#  Because .env is NOT committed (see .gitignore), the NEXT_PUBLIC_* values the
+#  site needs at BUILD time are provided here so a first deploy works. You can
+#  override any of them in the Netlify UI:
+#    Site settings -> Environment variables
+#
+#  Remember: NEXT_PUBLIC_* values are inlined at build time, so after changing
+#  any of them you must trigger a new deploy (rebuild) for it to take effect.
+# =============================================================================
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+  # --- Restaurant ---
+  NEXT_PUBLIC_RESTAURANT_NAME = "The Urban Platter"
+  # Replace with your real Netlify (or custom) domain.
+  NEXT_PUBLIC_SITE_URL = "https://your-site.netlify.app"
+
+  # --- WhatsApp (international format, digits only, no "+") ---
+  # Replace with the real restaurant number. Leave empty to disable the button.
+  NEXT_PUBLIC_WHATSAPP_NUMBER = "15551234567"
+  NEXT_PUBLIC_WHATSAPP_MESSAGE = "Hello, I would like to know more about your restaurant."
+
+  # --- Welcome popup ("true" to show, anything else disables it) ---
+  NEXT_PUBLIC_POPUP_ENABLED = "true"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
