@@ -47,6 +47,15 @@ export const restaurant = {
     buttonLabel: "Message us on WhatsApp",
   },
 
+  /**
+   * Location shown in the footer.
+   * (The phone number comes from NEXT_PUBLIC_WHATSAPP_NUMBER — see lib/whatsapp.)
+   */
+  contact: {
+    address:
+      "D.N. Nagar, J.P. Road, 4 Bungalows, Andheri West, Mumbai 400053",
+  },
+
   /** Welcome popup content (shown once per page load when enabled in .env). */
   popup: {
     title: `Welcome to ${env.restaurantName}`,

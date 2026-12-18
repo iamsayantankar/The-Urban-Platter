@@ -27,10 +27,10 @@
   # --- WhatsApp (international format, digits only, no "+") ---
   # Replace with the real restaurant number. Leave empty to disable the button.
   NEXT_PUBLIC_WHATSAPP_NUMBER = "919057008312"
-  NEXT_PUBLIC_WHATSAPP_MESSAGE = "Hello, I would like to know more about your restaurant."
+  NEXT_PUBLIC_WHATSAPP_MESSAGE = "Hello, I would like to know more about your service."
 
   # --- Welcome popup ("true" to show, anything else disables it) ---
-  NEXT_PUBLIC_POPUP_ENABLED = "false"
+  NEXT_PUBLIC_POPUP_ENABLED = "true"
 
 [[plugins]]
   package = "@netlify/plugin-nextjs"
