@@ -26,7 +26,7 @@
 
   # --- WhatsApp (international format, digits only, no "+") ---
   # Replace with the real restaurant number. Leave empty to disable the button.
-  NEXT_PUBLIC_WHATSAPP_NUMBER = "15551234567"
+  NEXT_PUBLIC_WHATSAPP_NUMBER = "919057008312"
   NEXT_PUBLIC_WHATSAPP_MESSAGE = "Hello, I would like to know more about your restaurant."
 
   # --- Welcome popup ("true" to show, anything else disables it) ---
