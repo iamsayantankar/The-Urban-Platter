@@ -1,7 +1,7 @@
 "use client";
 
 import { restaurant } from "@/config/restaurant";
-import { getWhatsAppUrl, isWhatsAppEnabled } from "@/lib/whatsapp";
+import { isWhatsAppEnabled } from "@/lib/whatsapp";
 import { conversionSendToFor } from "@/lib/tracking";
 import WhatsAppIcon from "./WhatsAppIcon";
 
@@ -19,9 +19,12 @@ const base =
   "inline-flex items-center justify-center gap-2.5 rounded-full px-7 py-3.5 text-base font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-accent";
 
 /**
- * Primary call-to-action: opens a WhatsApp chat with the restaurant using the
- * number and message from the central environment config. Tapping it also fires
- * the Google Ads conversion event (when tracking is configured).
+ * Primary call-to-action. It does NOT link straight to wa.me — instead it points
+ * at our internal `/connect` URL, which runs on the server and then redirects the
+ * visitor on to the real WhatsApp chat (number + message come from the env config).
+ * Routing through our own domain lets the click be tracked/logged server-side
+ * before the hand-off. Tapping it also fires the Google Ads conversion event
+ * (when tracking is configured for this host).
  *
  * If the WhatsApp number is missing or invalid, the CTA is rendered as a
  * safely-disabled button instead of a broken link.
@@ -32,7 +35,11 @@ export default function WhatsAppButton({
   variant = "solid",
   className = "",
 }: WhatsAppButtonProps) {
-  const href = getWhatsAppUrl(message);
+  // Internal redirect endpoint — never the raw wa.me link. A custom message is
+  // forwarded so /connect can prefill it.
+  const href = message
+    ? `/connect?text=${encodeURIComponent(message)}`
+    : "/connect";
   const text = label ?? restaurant.whatsapp.buttonLabel;
 
   const styles =
@@ -48,7 +55,7 @@ export default function WhatsAppButton({
     }
   }
 
-  if (!href || !isWhatsAppEnabled) {
+  if (!isWhatsAppEnabled) {
     return (
       <button
         type="button"
