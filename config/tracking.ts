@@ -40,9 +40,13 @@ export const trackingRules: TrackingRule[] = [
   {
     label: "Site 2",
     host: "*the-urban-platter-2.*",
-    tagId: "11",
-    conversionId: "66",
-    conversionLabel: "88",
+    // Real Google tag for https://the-urban-platter-2.netlify.app/
+    tagId: "GTM-MHTSXNSM",
+    // No Google Ads conversion (AW-.../label) was provided for Site 2 yet, so
+    // the WhatsApp click fires no conversion event here — the GTM container
+    // handles its own tracking. Fill these in when a real conversion exists.
+    conversionId: "",
+    conversionLabel: "",
   },
   {
     label: "Site 3",
